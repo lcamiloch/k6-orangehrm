@@ -1,6 +1,7 @@
 
 import http from 'k6/http';
 import { check, sleep, fail } from 'k6';
+import { htmlReport } from 'https://raw.githubusercontent.com/benc-uk/k6-reporter/latest/dist/bundle.js';
 
 
 export const options = {
@@ -62,3 +63,9 @@ export default function () {
 
   sleep(1); 
 }
+
+export function handleSummary(data) {
+      return {
+        'index.html': htmlReport(data),
+      };
+    }

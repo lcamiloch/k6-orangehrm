@@ -11,49 +11,30 @@ jobs:
   run-k6-test:
     runs-on: ubuntu-latest
     steps:
+
       - name: Checkout del código
         uses: actions/checkout@v4
 
+
       - name: Configurar k6
-
         uses: grafana/setup-k6-action@v1
-
-      - name: Configurar Node.js
-
-        uses: actions/setup-node@v4
-        with:
-          node-version: '18'
-
-      - name: Instalar el Reporter de HTML
-        run: npm install -g k6-html-reporter
-
-      - name: Crear archivo de datos (opcional, si usas CSV)
-
-        run: |
-          mkdir -p scripts
-          echo "${{ secrets.DATA_CSV_CONTENT }}" > scripts/data.csv
       
-      - name: Ejecutar la Prueba de Carga de k6
 
+      - name: Ejecutar Prueba de k6 y Generar Reporte HTML
         run: |
-          # Creamos la carpeta donde se guardará el reporte
-          mkdir -p report
-          
-          # Ejecutamos k6 y el reporter
-          # Usamos --env para pasar los secretos de forma segura a k6
-          # El comando '|| true' asegura que el workflow continúe incluso si los umbrales de k6 fallan,
-          # para que siempre podamos generar y ver el reporte del fallo.
           k6 run scripts/login_test.js \
             --env HRM_USERNAME=${{ secrets.HRM_USERNAME }} \
-            --env HRM_PASSWORD=${{ secrets.HRM_PASSWORD }} \
-            --out json=report/results.json || true
-            
-          npx k6-html-reporter --html report/results.json -o report/index.html
+            --env HRM_PASSWORD=${{ secrets.HRM_PASSWORD }} || true
+      
+      - name: Preparar artefacto para GitHub Pages
+        run: |
+          mkdir -p report
+          mv index.html report/index.html
 
-      - name: Subir artefacto del reporte para el despliegue
-
+      - name: Subir artefacto del reporte
         uses: actions/upload-pages-artifact@v3
         with:
+
           path: 'report/'
 
 
@@ -61,7 +42,6 @@ jobs:
 
     needs: run-k6-test
     
-
     permissions:
       pages: write
       id-token: write

@@ -47,8 +47,8 @@ Asegúrate de tener instaladas las siguientes herramientas:
 Abre tu terminal y clona este repositorio en tu máquina local.
 
 ```bash
-git clone https://URL-DE-TU-REPOSITORIO.git
-cd nombre-del-repositorio
+git clone https://github.com/lcamiloch/k6-orangehrm.git
+cd performance_k6
 ```
 
 ### 3. Instalar el Generador de Reportes
@@ -83,3 +83,9 @@ k6 run scripts/login-test.js --out json=results.json && npx k6-html-reporter --h
 ### 5. Ver el Reporte
 
 Una vez que el comando finalice, se habrá creado un archivo llamado `summary-report.html` en la raíz de tu proyecto. Ábrelo con cualquier navegador web para ver un desglose visual y detallado de los resultados de la prueba de rendimiento.
+
+## 👨‍💻 Creado por
+
+**Camilo Chaparro**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Camilo_Chaparro-0077B5?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/tu-perfil/)
